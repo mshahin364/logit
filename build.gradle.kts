@@ -11,7 +11,7 @@ plugins {
   // Kotlin support
   id("org.jetbrains.kotlin.jvm") version "2.4.0"
   // gradle-intellij-plugin - read more: https://github.com/JetBrains/gradle-intellij-plugin
-  id("org.jetbrains.intellij.platform") version "2.18.1"
+  id("org.jetbrains.intellij.platform") version "2.20.1"
 }
 
 tasks.withType<KotlinCompile> {
@@ -33,7 +33,7 @@ repositories {
 
 dependencies {
   intellijPlatform {
-    webstorm("2026.2.1") {
+    webstorm("2026.3.0.1") {
       useInstaller = false
     }
     bundledPlugin("JavaScript")
@@ -50,7 +50,7 @@ intellijPlatform {
   pluginConfiguration {
     group = "org.lso"
     name.set("LogIt")
-    version.set("2026.2")
+    version.set("2026.3")
   }
   pluginVerification {
     failureLevel = VerifyPluginTask.FailureLevel.ALL
@@ -59,13 +59,12 @@ intellijPlatform {
     teamCityOutputFormat = false
     subsystemsToCheck = VerifyPluginTask.Subsystems.ALL
     ides {
-      create(IntelliJPlatformType.WebStorm, "2026.2.1")
+      create(IntelliJPlatformType.WebStorm, "2026.3.0.1")
       recommended()
       select {
         types = listOf(IntelliJPlatformType.WebStorm)
         channels = listOf(ProductRelease.Channel.RELEASE)
-        sinceBuild = "262"
-        untilBuild = "262.*"
+        sinceBuild = "263"
       }
     }
   }
@@ -81,10 +80,12 @@ intellijPlatform {
     }
 
     patchPluginXml {
-      sinceBuild.set("262")
-      untilBuild.set("262.*")
+      sinceBuild.set("263")
+      // No upper bound: compatible with 2026.3.1 and all later versions
+      untilBuild.set(provider { null })
       changeNotes.set(
         """<br>
+      v2026.3 - compatibility with 2026.3.1 and later versions<br>
       v2025.3 - compatibility with 2025.3 patch version<br>
       v2025.2 - compatibility with 2025.2 patch version<br>
       v2025.1 - compatibility with 2025.1 patch version<br>
